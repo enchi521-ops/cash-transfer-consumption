@@ -1,55 +1,55 @@
-# 데이터 출처 기록
+# Data Sources
 
-- 확인일: 2026-11-19 (수록 기간은 이 날짜 기준)
-- 수집 기간: **2023-01 ~ 최신 공표월**
-  - 분석 대상 정책은 2025년 한국 민생회복 소비쿠폰과 2025년 대만 보편 현금지급(1만 NT$) 두 개뿐이다.
-  - 2023-01 ~ 정책 직전 자료는 전년동월비 계산과 "정책이 없었다면" 기준선을 만드는 데만 쓴다.
-  - 대만 2023년 4월 普發現金 6천 NT$가 기준선 기간에 들어 있으므로 해당 월을 표시해 둔다.
+- Checked on: 2026-11-19 (coverage periods below are as of this date)
+- Collection period: **2023-01 to the latest published month**
+  - Only two policies are analysed: the 2025 Korean Consumption Coupon for Livelihood Recovery and the 2025 Taiwanese universal cash payment (NT$10,000).
+  - Data from 2023-01 up to the month before each policy are used only to compute year-on-year changes and to build the "no policy" baseline.
+  - The April 2023 Taiwanese cash payment (普發現金, NT$6,000) falls inside the baseline period, so that month is flagged.
 
-## 한국
+## Korea
 
-| 용도 | 통계표 | 출처 / ID | 주기 · 수록 기간 | 분류 코드 | 수집 방법 |
+| Purpose | Table | Source / ID | Frequency · coverage | Classification codes | Collection method |
 |---|---|---|---|---|---|
-| 사용처형 vs 비사용처형 (핵심) | 소매업태별 판매액지수(2020=100) | KOSIS `orgId=101`, `tblId=DT_1K41013` | 월, 1995.01~2026.09 | 업태 A1 백화점, A2 대형마트, A3 면세점, A4 슈퍼마켓 및 잡화점, A5 편의점, A6 승용차 및 연료 소매점, A7 전문소매점, A8 무점포 소매 / 항목 T1 경상지수, T2 불변지수, T3 계절조정지수. `objL1=ALL`로 받으면 하위 업태도 함께 온다: 체인 슈퍼마켓, 일반 슈퍼마켓 및 잡화점 / 가전·컴퓨터·통신기기, 의복·신발·가방, 의약품·화장품·기타상품, 음식·가정·문화상품 소매점 / 인터넷 쇼핑, 홈쇼핑, 방문 및 배달 / 승용차, 연료 소매점 (2026-11-19 API 응답으로 확인) | KOSIS Open API |
-| 무엇을 샀는지 | 재화별 및 상품군별 소매판매액지수(2020=100) | KOSIS `DT_1K41012` | 월, 1995.01~2026.09 | G0 총지수, G01 합계(승용차 제외) / G1 내구재: G11 승용차, G12 가전제품, G13 통신기기 및 컴퓨터, G14 가구 / G2 준내구재: G21 의복, G22 신발 및 가방, G23 오락 취미 경기용품 / G3 비내구재: G31 음식료품, G32 의약품, G33 화장품, G34 서적 문구, G35 차량연료 (2026-11-19 API 응답으로 확인) / 항목 T1, T2, T3 | KOSIS Open API |
-| 업태 × 상품군 (선택) | 업태별상품군 판매액지수(2020=100) | KOSIS `DT_1K41014` | 월 | 업태코드+상품군코드를 붙인 1차원 코드 42개 (예: A2G31 대형마트 음식료품, A4G31 슈퍼마켓 음식료품, A5G31 편의점 음식료품, A8G31 무점포 음식료품). G99 기타상품 / 항목 T1, T2 (계절조정 없음) | KOSIS Open API |
-| 음식점 | 산업별 서비스업생산지수(2020=100) | KOSIS `DT_1KC2020` | 월, 2000.01~2026.09 | I 숙박 및 음식점업 > I56 음식점 및 주점업 > I561 음식점업(I5611 한식, I5612 외국식, I5619 기타 간이), I562 주점 및 비알코올 음료점업 / R 예술·스포츠·여가 / 항목 T1, T2, T3 (2026-11-19 API 응답으로 확인) | KOSIS Open API |
-| 음식점 포함 소매 총량 | 음식점포함 소매판매액지수(2020=100) | KOSIS `DT_1K41017` | 월, 2010.01~2026.09 | AI00 / T1, T2 | KOSIS Open API |
-| 온라인 대조군 | 온라인쇼핑몰 취급상품범위별/상품군별거래액 | KOSIS `DT_1KE10041` | 월, 2017.01~2026.09 | 상품군 000~023 (예: 002 가전·전자·통신기기, 005 의복, 012 음·식료품, 021 음식서비스) / 범위 00 계 / 항목 T20 거래액 | KOSIS Open API |
-| 지역 (선택) | 시도별 소매판매액지수(2020=100) | KOSIS `DT_1K41018` | **분기만** 제공 | 시도 17개 × 업종 A0~A6 / T2 불변지수 | KOSIS Open API |
-| 물가 통제 | 소비자물가지수(2020=100) | KOSIS `DT_1J22003` | 월, 1965.01~2026.10 | T10 전국, T11~T96 시도 / 항목 T 총지수 하나뿐. **품목별 지수는 이 표에 없음** (필요하면 다른 표를 찾아야 함). T19 전남광주통합특별시는 2025.01부터 | KOSIS Open API |
-| 심리 통제 | 소비자동향조사 | ECOS `511Y002` | 월, 2008.07~2026.10 | 항목 `FME` 소비자심리지수 | ECOS Open API |
-| 정책·벤치마크 | 행안부 보도자료, BOK 이슈노트 2026-13 | `policy_timeline.csv`, `benchmarks.csv` | - | - | 수기 입력 (완료) |
+| Eligible vs ineligible stores (core) | Retail sales index by type of business (2020=100) | KOSIS `orgId=101`, `tblId=DT_1K41013` | Monthly, 1995.01–2026.09 | Business types A1 department stores, A2 hypermarkets, A3 duty-free shops, A4 supermarkets and general stores, A5 convenience stores, A6 car and fuel retailers, A7 specialty stores, A8 non-store retail / items T1 nominal index, T2 constant-price (real) index, T3 seasonally adjusted index. Requesting `objL1=ALL` also returns the sub-types: chain supermarkets, general supermarkets and general stores / electronics, computers and telecom; clothing, shoes and bags; pharmaceuticals, cosmetics and other goods; food, household and cultural goods stores / internet shopping, home shopping, door-to-door and delivery / cars, fuel retailers (confirmed from the API response on 2026-11-19) | KOSIS Open API |
+| What was bought | Retail sales index by goods and product group (2020=100) | KOSIS `DT_1K41012` | Monthly, 1995.01–2026.09 | G0 total, G01 total excluding cars / G1 durables: G11 cars, G12 household appliances, G13 telecom devices and computers, G14 furniture / G2 semi-durables: G21 clothing, G22 shoes and bags, G23 recreation and sports goods / G3 non-durables: G31 food and beverages, G32 pharmaceuticals, G33 cosmetics, G34 books and stationery, G35 vehicle fuel (confirmed from the API response on 2026-11-19) / items T1, T2, T3 | KOSIS Open API |
+| Business type × product group (optional) | Sales index by product group and type of business (2020=100) | KOSIS `DT_1K41014` | Monthly | 42 one-dimensional codes combining business type and product group (e.g. A2G31 hypermarket food, A4G31 supermarket food, A5G31 convenience-store food, A8G31 non-store food). G99 other goods / items T1, T2 (no seasonal adjustment) | KOSIS Open API |
+| Restaurants | Index of services production by industry (2020=100) | KOSIS `DT_1KC2020` | Monthly, 2000.01–2026.09 | I accommodation and food services > I56 restaurants and bars > I561 restaurants (I5611 Korean, I5612 foreign, I5619 other quick-service), I562 bars and non-alcoholic beverage outlets / R arts, sports and recreation / items T1, T2, T3 (confirmed from the API response on 2026-11-19) | KOSIS Open API |
+| Retail including restaurants | Retail sales index including restaurants (2020=100) | KOSIS `DT_1K41017` | Monthly, 2010.01–2026.09 | AI00 / T1, T2 | KOSIS Open API |
+| Online control group | Online shopping transactions by product range and product group | KOSIS `DT_1KE10041` | Monthly, 2017.01–2026.09 | Product groups 000–023 (e.g. 002 home appliances, electronics and telecom, 005 clothing, 012 food and beverages, 021 food services) / range 00 total / item T20 transaction value | KOSIS Open API |
+| Regions (optional) | Retail sales index by province (2020=100) | KOSIS `DT_1K41018` | **Quarterly only** | 17 provinces × business types A0–A6 / T2 constant-price index | KOSIS Open API |
+| Price control | Consumer price index (2020=100) | KOSIS `DT_1J22003` | Monthly, 1965.01–2026.10 | T10 nationwide, T11–T96 provinces / a single item T (all items). **Item-level indices are not in this table** (another table would be needed). T19 (Jeonnam–Gwangju integrated special city) starts in 2025.01 | KOSIS Open API |
+| Sentiment control | Consumer survey | ECOS `511Y002` | Monthly, 2008.07–2026.10 | Item `FME` composite consumer sentiment index (CCSI) | ECOS Open API |
+| Policy and benchmarks | Ministry of the Interior and Safety press release, BOK Issue Note 2026-13 | `policy_timeline.csv`, `benchmarks.csv` | - | - | Entered by hand (done) |
 
-## 대만
+## Taiwan
 
-| 용도 | 데이터 | 출처 | 주기 · 수록 기간 | 주요 열 | 수집 방법 |
+| Purpose | Data | Source | Frequency · coverage | Main columns | Collection method |
 |---|---|---|---|---|---|
-| 업종별 매출 (핵심) | 經濟部統計處 批發、零售及餐飲業營業額指數 (세부 업종 포함) | data.gov.tw 데이터셋 `16365` → `https://service.moea.gov.tw/EE520/opendata/經濟部統計處_批發、零售及餐飲業營業額指數.csv` | 월, 1999.01~2026.09 (4871 電子購物及郵購業만 2010.01부터) | 統計項目, 行業代碼, 行業別, 資料期(民國年), 統計值(指數), 計量單位 | ~~브라우저로 직접 다운로드~~ → 2026-11-20 확인: **한국 IP에서는 브라우저로도 차단** (www.moea.gov.tw 전체 Cloudflare 403, Wayback 사본 없음). 데이터셋 담당자(經濟部統計處, 연락처는 data.gov.tw 메타데이터) → 2026-11-20 담당자 이메일 회신: 대만 사이버보안 경보 대응으로 經濟部 공식·통계 사이트를 **해외 IP에서 일시 차단** 중(대만 IP만 허용), 그동안 요청 자료는 이메일로 제공. 2025.01~2026.09 업종별 xls 첨부 받음 |
-| 금액 총량 · 지역 | 消費通路發票統計 (전자영수증) | data.gov.tw 데이터셋 `24826` → `https://dataset.einvoice.nat.gov.tw/ods/portal/ODS303W/download/0DBDAF6E-5E44-49A8-8528-E22648B2F32E/17/4A1A0DA1-9C2B-4871-9B49-B742136B052D/0/?fileType=csv` | 월, 2023.01~2026.09 | 發票年月, 縣市, 縣市代號, 行業別(零售業, 餐飲業 등 2자리 업종), 載具類別, 電子發票張數, 電子發票金額 | 코드로 다운로드 가능 (확인함) |
-| 물가 통제 | 消費者物價指數 (기본분류) | 行政院主計總處 總體統計資料庫 `https://nstatdb.dgbas.gov.tw/` | 월 | - | 사이트에서 조회 후 다운로드 |
-| 심리 통제 (선택) | 消費者信心指數(CCI) | 國立中央大學 台灣經濟發展研究中心 `https://rcted.ncu.edu.tw/cci/` | 월 | - | 프로그램 접근 403, 필요하면 월별 보도자료에서 수기 입력 |
-| 정책 일정 | 財政部 보도자료 (114.10.23, 115.8.20) | `policy_timeline.csv` | - | - | 수기 입력 (완료) |
+| Sales by industry (core) | Department of Statistics, Ministry of Economic Affairs (經濟部統計處): turnover index of wholesale, retail and food services (批發、零售及餐飲業營業額指數), with detailed industries | data.gov.tw dataset `16365` → `https://service.moea.gov.tw/EE520/opendata/經濟部統計處_批發、零售及餐飲業營業額指數.csv` | Monthly, 1999.01–2026.09 (4871 electronic shopping and mail order from 2010.01 only) | 統計項目 (item), 行業代碼 (industry code), 行業別 (industry), 資料期(民國年) (period, ROC year), 統計值(指數) (index value), 計量單位 (unit) | ~~Manual browser download~~ → checked 2026-11-20: **blocked even in a browser from Korean IP addresses** (Cloudflare 403 for all of www.moea.gov.tw, no Wayback copy). Contacted the dataset officer (Department of Statistics, MOEA; contact in the data.gov.tw metadata) → reply by e-mail on 2026-11-20: the MOEA official and statistics sites were **temporarily blocking foreign IP addresses** (Taiwanese IPs only) in response to a cybersecurity alert, and requested data would be sent by e-mail in the meantime. Received an xls file by industry for 2025.01–2026.09 |
+| Total amounts · regions | Consumption channel e-invoice statistics (消費通路發票統計) | data.gov.tw dataset `24826` → `https://dataset.einvoice.nat.gov.tw/ods/portal/ODS303W/download/0DBDAF6E-5E44-49A8-8528-E22648B2F32E/17/4A1A0DA1-9C2B-4871-9B49-B742136B052D/0/?fileType=csv` | Monthly, 2023.01–2026.09 | 發票年月 (invoice month), 縣市 (city/county), 縣市代號 (city/county code), 行業別 (two-digit industry: 零售業 retail, 餐飲業 food services, etc.), 載具類別 (carrier type), 電子發票張數 (number of e-invoices), 電子發票金額 (e-invoice amount) | Downloadable by code (confirmed) |
+| Price control | Consumer price index (消費者物價指數, basic groups) | DGBAS statistical database `https://nstatdb.dgbas.gov.tw/` | Monthly | - | Query and download on the website |
+| Sentiment control (optional) | Consumer confidence index (消費者信心指數, CCI) | National Central University, Research Center for Taiwan Economic Development `https://rcted.ncu.edu.tw/cci/` | Monthly | - | Programmatic access returns 403; enter by hand from monthly press releases if needed |
+| Policy schedule | Ministry of Finance press releases (114.10.23, 115.8.20) | `policy_timeline.csv` | - | - | Entered by hand (done) |
 
-## 확인했지만 쓰지 않는 것
+## Checked but not used
 
-- ECOS `601Y002` 지역별 소비유형별 개인 신용카드: 2023.08에서 끊김.
-- ECOS `601Y003` 신용카드: 업종 구분이 없음.
-- 經濟部 營業額 **금액** 표: 월별 보도자료(PDF)에만 있고 내려받을 수 있는 표는 찾지 못함 → 금액 총량은 전자영수증(24826)으로 대신한다.
+- ECOS `601Y002` personal credit-card spending by region and consumption type: discontinued in 2023.08.
+- ECOS `601Y003` credit cards: no industry breakdown.
+- MOEA turnover **amount** tables: only available in monthly press releases (PDF); no downloadable table was found → total amounts are taken from the e-invoice statistics (24826) instead.
 
-## 수집 기록 (수집할 때마다 한 줄씩 추가)
+## Collection log (add one line per collection)
 
-| 수집일 | 파일 (data/raw/...) | 출처 | 기간 | 비고 |
+| Date | File (data/raw/...) | Source | Period | Notes |
 |---|---|---|---|---|
-| 2026-11-19 | kr/kosis_DT_1K41013.csv | KOSIS API | 2023.01~2026.09 | 2,070행. `notebooks/01_collect.ipynb` |
-| 2026-11-19 | kr/kosis_DT_1K41012.csv | KOSIS API | 2023.01~2026.09 | 3,240행 |
-| 2026-11-19 | kr/kosis_DT_1K41014.csv | KOSIS API | 2023.01~2026.09 | 3,780행 |
-| 2026-11-19 | kr/kosis_DT_1KC2020.csv | KOSIS API | 2023.01~2026.09 | 30,375행 (산업 268개 전부) |
-| 2026-11-19 | kr/kosis_DT_1K41017.csv | KOSIS API | 2023.01~2026.09 | 270행 |
-| 2026-11-19 | kr/kosis_DT_1KE10041.csv | KOSIS API | 2023.01~2026.09 | 3,510행 |
-| 2026-11-19 | kr/kosis_DT_1K41018.csv | KOSIS API | 2023.1Q~2026.1Q | 1,535행 (분기) |
-| 2026-11-19 | kr/kosis_DT_1J22003.csv | KOSIS API | 2023.01~2026.10 | 850행 (시도별 총지수) |
-| 2026-11-19 | kr/ecos_511Y002_FME.csv | ECOS API | 2023.01~2026.10 | 46행 (전체만 제공) |
-| 2026-11-19 | tw/einvoice_24826.csv | data.gov.tw 24826 | 2023.01~2026.09 | 98,885행 |
-| 2026-11-21 | tw/經濟部統計處_批發、零售及餐飲業營業額指數.csv | data.gov.tw 16365 (經濟部 opendata CSV) | 1999.01~2026.09 | 12,522행, 38업종. 110년(2021)=100, 계절조정 없음. 받은 경로: 확인 필요 |
-| 2026-11-21 | tw/InquireAdvance (10).xls | 經濟部統計處 商業統計科 담당자 이메일 첨부 (2026-11-20 회신) | 2025.01~2026.09 | 같은 營業額指數를 가로로 펼친 표(21개월 × 38업종). CSV와 798개 값 모두 일치 → 대조용, 분석에는 CSV 사용 |
+| 2026-11-19 | kr/kosis_DT_1K41013.csv | KOSIS API | 2023.01–2026.09 | 2,070 rows. `notebooks/01_DataCollection.ipynb` |
+| 2026-11-19 | kr/kosis_DT_1K41012.csv | KOSIS API | 2023.01–2026.09 | 3,240 rows |
+| 2026-11-19 | kr/kosis_DT_1K41014.csv | KOSIS API | 2023.01–2026.09 | 3,780 rows |
+| 2026-11-19 | kr/kosis_DT_1KC2020.csv | KOSIS API | 2023.01–2026.09 | 30,375 rows (all 268 industries) |
+| 2026-11-19 | kr/kosis_DT_1K41017.csv | KOSIS API | 2023.01–2026.09 | 270 rows |
+| 2026-11-19 | kr/kosis_DT_1KE10041.csv | KOSIS API | 2023.01–2026.09 | 3,510 rows |
+| 2026-11-19 | kr/kosis_DT_1K41018.csv | KOSIS API | 2023.1Q–2026.1Q | 1,535 rows (quarterly) |
+| 2026-11-19 | kr/kosis_DT_1J22003.csv | KOSIS API | 2023.01–2026.10 | 850 rows (all-items index by province) |
+| 2026-11-19 | kr/ecos_511Y002_FME.csv | ECOS API | 2023.01–2026.10 | 46 rows (national total only) |
+| 2026-11-19 | tw/einvoice_24826.csv | data.gov.tw 24826 | 2023.01–2026.09 | 98,885 rows |
+| 2026-11-21 | tw/經濟部統計處_批發、零售及餐飲業營業額指數.csv | data.gov.tw 16365 (MOEA open-data CSV) | 1999.01–2026.09 | 12,522 rows, 38 industries. 110 ROC year (2021) = 100, not seasonally adjusted. Download route: to be confirmed |
+| 2026-11-21 | tw/InquireAdvance (10).xls | E-mail attachment from the Commerce Statistics Section, Department of Statistics, MOEA (reply of 2026-11-20) | 2025.01–2026.09 | The same turnover index in wide format (21 months × 38 industries). All 798 values match the CSV → kept for cross-checking only; the analysis uses the CSV |

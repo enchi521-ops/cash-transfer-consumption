@@ -1,12 +1,12 @@
-﻿common_ids,KR_z,TW_z,cluster,유형,위약 판독
-음식점,4.333,1.462,2,한국 강반응,쿠폰 구간만
-슈퍼·잡화,1.811,-0.532,1,한국 약반응,쿠폰 구간만
-편의점,0.438,0.16,1,한국 약반응,뚜렷하지 않음
-백화점,2.195,2.968,2,한국 강반응,둘 다
-대형마트,-0.757,2.103,0,대만 반응,현금 구간만
-무점포,2.366,0.104,1,한국 약반응,쿠폰 구간만
-연료,0.453,-1.246,1,한국 약반응,뚜렷하지 않음
-의류,0.475,2.499,0,대만 반응,현금 구간만
-가전·통신,-0.157,1.489,0,대만 반응,현금 구간만
-의약·화장품,0.477,1.0,0,대만 반응,뚜렷하지 않음
-온라인 합계,3.455,0.238,2,한국 강반응,쿠폰 구간만
+﻿common_ids,KR_z,TW_z,cluster,type,placebo reading
+Restaurants,4.328,1.47,2,Korea strong response,coupon window only
+Supermarkets,1.805,-0.536,1,Korea weak response,coupon window only
+Convenience stores,0.435,0.162,1,Korea weak response,neither
+Department stores,2.197,2.959,2,Korea strong response,both
+Hypermarkets,-0.766,2.102,0,Taiwan response,cash window only
+Non-store retail,2.357,0.104,1,Korea weak response,coupon window only
+Fuel,0.451,-1.25,1,Korea weak response,neither
+Clothing,0.477,2.495,0,Taiwan response,cash window only
+Electronics & telecom,-0.167,1.48,0,Taiwan response,cash window only
+Pharmacy & cosmetics,0.474,0.994,0,Taiwan response,neither
+Online total,3.467,0.238,2,Korea strong response,coupon window only
