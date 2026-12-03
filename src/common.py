@@ -1,50 +1,99 @@
-"""여러 노트북이 같이 쓰는 경로 · 업종 목록 · 색 · 파일 읽기 · 명절 묶음."""
+"""Paths, industry lists, figure style, file reading and holiday bundles shared by the notebooks."""
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent   # 프로젝트 루트 (src/의 한 단계 위)
+ROOT = Path(__file__).resolve().parent.parent   # project root (one level above src/)
 PROCESSED = ROOT / 'data/processed'
+TABLES = ROOT / 'data/tables'                   # tables exported by each notebook for the reports
+FIGURES = ROOT / 'reports/figures'              # figures saved by the notebooks for the reports
 
-# 두 나라 공통 11업종 (그림의 행 순서: 사용처형 3, 비사용처형 3, 기타, 상품군 3, 온라인)
-COMMON = ['음식점', '슈퍼·잡화', '편의점', '백화점', '대형마트', '무점포', '연료', '의류', '가전·통신', '의약·화장품', '온라인 합계']
-H1 = ['음식점', '슈퍼·잡화', '편의점', '백화점', '대형마트', '무점포']   # 갭 계산용: 사용처형 3 대 비사용처형 3
-PAYOUT = ['1st', '2nd', 'payout']    # 지급 구간 (한국 1·2차, 대만 지급)
-AFTER = ['payout_late', 'after']     # 지급 이후
-COUNTRY = {'KR': '#6250d6', 'TW': '#008300'}   # 그림의 나라 색
+# The 11 industries common to both countries
+# (row order in figures: 3 eligible, 3 ineligible, other, 3 goods, online)
+COMMON = ['Restaurants', 'Supermarkets', 'Convenience stores',
+          'Department stores', 'Hypermarkets', 'Non-store retail',
+          'Fuel', 'Clothing', 'Electronics & telecom', 'Pharmacy & cosmetics', 'Online total']
+# Industries used for the gap: 3 coupon-eligible vs 3 coupon-ineligible store types
+H1 = ['Restaurants', 'Supermarkets', 'Convenience stores', 'Department stores', 'Hypermarkets', 'Non-store retail']
+PAYOUT = ['1st', '2nd', 'payout']    # payout window (Korea rounds 1 and 2, Taiwan payout)
+AFTER = ['payout_late', 'after']     # after the payout window
+
+# Report figure style: greyscale + Times New Roman (see reports/report_format.txt)
+INK, DARK, MID, LIGHT = '#000000', '#404040', '#8c8c8c', '#d9d9d9'
+COUNTRY = {'KR': DARK, 'TW': MID}                  # colour of each country in figures
+MARKER = {'KR': 'o', 'TW': 's'}                    # marker of each country in figures
+FIG_STYLE = {
+    'font.family': 'Times New Roman',
+    'font.size': 10,
+    'axes.titlesize': 10,
+    'axes.titleweight': 'bold',
+    'axes.linewidth': 0.8,
+    'axes.spines.top': False,
+    'axes.spines.right': False,
+    'xtick.labelsize': 9,
+    'ytick.labelsize': 9,
+    'legend.frameon': False,
+    'figure.dpi': 110,
+    'savefig.dpi': 300,
+    'savefig.bbox': 'tight',
+}
+
+
+def set_figure_style():
+    """Apply the report figure style to matplotlib and create the figure and table folders."""
+    import matplotlib.pyplot as plt
+    plt.rcParams.update(FIG_STYLE)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
+
+
+def save_tables(file_name, tables):
+    """Save the tables of one notebook as sheets of one Excel workbook in data/tables/.
+
+    Input: file_name = workbook name (e.g. '04_eda.xlsx'), tables = {sheet name: DataFrame}
+    The reports read their tables from these sheets, so every number in a report comes from a notebook.
+    """
+    TABLES.mkdir(parents=True, exist_ok=True)
+    with pd.ExcelWriter(TABLES / file_name) as writer:
+        for sheet, table in tables.items():
+            table.to_excel(writer, sheet_name=sheet)
+    return TABLES / file_name
 
 
 def read_processed(file_name):
-    """data/processed/의 월별 CSV(kr_monthly, tw_monthly, panel_common)를 읽는다.
+    """Read a monthly CSV from data/processed/ (kr_monthly, tw_monthly, panel_common).
 
-    code는 앞자리 0이 사라지지 않게 문자열로, date는 날짜로 읽는다.
+    code is read as text so that leading zeros are kept; date is parsed as a date.
     """
     return pd.read_csv(PROCESSED / file_name, encoding='utf-8-sig', dtype={'code': str}, parse_dates=['date'])
 
 
 def holiday_bundle(df):
-    """명절 묶음 번호(월)를 돌려준다.
+    """Return the holiday-bundle number (month) of each row.
 
-    설·春節(1·2월)과 한국 추석(9·10월)은 해마다 달이 바뀌므로 두 달을 한 묶음으로 본다.
-    보통 달은 그 달 번호, 2월 → 1, 한국 10월 → 9.
+    Lunar New Year (January or February) and Korean Chuseok (September or October) move between
+    months from year to year, so the two months are treated as one bundle.
+    Ordinary months keep their own number; February -> 1, Korean October -> 9.
 
-    입력: date, country 열이 있는 표
-    출력: df와 같은 길이의 Series (값 1 ~ 12, int64)
+    Input: a table with date and country columns
+    Output: a Series of the same length as df (values 1-12, int64)
     """
     month = df['date'].dt.month
     bundle = month.copy()
     bundle[month == 2] = 1
     bundle[(df['country'] == 'KR') & (month == 10)] = 9
-    return bundle.astype('int64')   # dt.month는 int32라서 저장 파일(int64)과 맞춘다
+    return bundle.astype('int64')   # dt.month is int32; match the saved files (int64)
+
 
 def add_yoy_holiday(panel):
-    """명절 보정 전년동월비 yoy_holiday(%)를 붙인 새 표를 돌려준다. (04 D2와 같은 계산)
+    """Return a new table with the holiday-adjusted year-on-year change yoy_holiday (%) (same as 04, Section 2).
 
-    명절 두 달(1·2월, 한국 9·10월)은 두 달 합계로 작년 같은 묶음과 비교하고, 두 달이 같은 값을 갖는다.
-    두 달 묶음인데 한 달만 있으면(자료 끝 등) 비워 둔다.
+    The two holiday months (January-February, and September-October in Korea) are compared with the same
+    bundle a year earlier using their two-month total, and both months get the same value.
+    A two-month bundle with only one month available (e.g. at the end of the data) is left empty.
 
-    입력: country, common_ids, date, value 열이 있는 표 (한 계열 = 나라 1개 + 업종 1개)
-    출력: 나라 · 업종 · 날짜순으로 정렬하고 yoy_holiday 열을 더한 표
+    Input: a table with country, common_ids, date and value columns (one series = 1 country + 1 industry)
+    Output: the table sorted by country, industry and date, with a yoy_holiday column added
     """
     panel = panel.sort_values(['country', 'common_ids', 'date']).reset_index(drop=True)
     month = panel['date'].dt.month
